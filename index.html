@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#101b19" />
+  <title>Wildlight — Last Stand</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Wildlight home"><span class="brand-mark">✳</span> WILDLIGHT <span class="brand-sub">FIELD NOTES / 01</span></a>
+      <div class="top-status"><span class="status-dot"></span> CITY GRID <span class="status-separator">/</span> SECTOR 07</div>
+      <button class="icon-button" id="soundButton" aria-label="Toggle sound" title="Toggle sound">♫</button>
+    </header>
+
+    <section class="game-layout" id="gameLayout">
+      <div class="game-column">
+        <div class="game-frame" id="gameFrame">
+          <canvas id="game" aria-label="Wildlight survival game"></canvas>
+          <div class="frame-top"><span class="live-label"><i></i> LIVE FEED</span><span id="biomeLabel">CITY GRID / CLEAR</span></div>
+          <div class="health-gauge"><div class="health-gauge-top"><span>VITALS</span><strong id="healthText">100%</strong></div><div class="health-vertical-track"><span id="healthBar"></span></div><div class="health-note" id="healthNote">You’re holding steady.</div></div>
+          <div class="weapon-hud"><span class="weapon-name" id="weaponName">AK-47</span><strong><span id="ammoMagazine">26</span><i>/</i><span id="ammoReserve">360</span></strong><span class="reload-state hidden" id="reloadState">RELOADING</span><span class="reload-help">R RELOAD · F SWITCH</span></div>
+          <div class="stage-banner hidden" id="stageBanner"></div>
+          <div class="intro-overlay" id="introOverlay">
+            <div class="intro-kicker">A QUIET PLACE, UNTIL IT WASN’T</div>
+            <h1>Hold the<br><em>green.</em></h1>
+            <p>Stay alive. Clear the path. Find the light.</p>
+            <div class="menu-actions"><button class="primary-button" id="startButton">NEW GAME <span>↗</span></button><button class="secondary-button" id="resumeGameButton">RESUME LAST RUN <span>↗</span></button><button class="text-button" id="levelSelectButton">SELECT LEVEL</button></div>
+            <div class="intro-foot">WAVE 01 <span>·</span> 5 HOSTILES <span>·</span> NO WAY BACK</div>
+          </div>
+          <div class="level-select-overlay hidden" id="levelSelectOverlay"><div class="level-select-kicker">CHOOSE YOUR ROUTE</div><h2>Select a level.</h2><p>Completed levels stay unlocked.</p><div class="level-grid" id="levelGrid"></div><button class="secondary-button" id="closeLevelsButton">BACK</button></div>
+          <div class="pause-overlay hidden" id="pauseOverlay"><span class="pause-glyph">Ⅱ</span><h2>Taking a breath.</h2><p>Your run is paused.</p><button class="primary-button" id="resumeButton">BACK TO IT <span>↗</span></button></div>
+          <div class="gameover-overlay hidden" id="endOverlay"><div class="end-kicker" id="endKicker">RUN ENDED</div><h2 id="endTitle">The wild wins.</h2><p id="endText">You made it through 0 waves.</p><button class="primary-button" id="restartButton">TRY AGAIN <span>↗</span></button></div>
+          <div class="toast hidden" id="toast"></div>
+        </div>
+        <div class="underbar"><span><b class="keycap">W</b><b class="keycap">A</b><b class="keycap">S</b><b class="keycap">D</b> MOVE</span><span><b class="keycap">SHIFT</b> SPRINT</span><span><b class="keycap">MOUSE</b> AIM &nbsp; <b class="keycap">CLICK</b> FIRE</span><span><b class="keycap">R</b> RELOAD</span><span><b class="keycap">F</b> SWITCH / PICK UP</span><span><b class="keycap">ESC</b> PAUSE</span></div>
+      </div>
+      <aside class="sidebar">
+        <div class="side-heading"><span>FIELD REPORT</span><span class="report-index">NO. 001</span></div>
+        <div class="progress-card"><div class="micro-label">SAVED PROGRESS</div><div class="saved-line"><strong id="savedCleared">0 / 10</strong><span>LEVELS CLEARED</span></div><div class="saved-next" id="savedNext">RESUME AT LEVEL 01</div></div>
+        <div class="wave-card"><div class="micro-label">CURRENT OBJECTIVE</div><div class="wave-title"><span id="waveNumber">01</span><span class="wave-slash">/</span><span class="wave-total">10</span><span class="wave-name" id="waveName">FIRST LIGHT</span></div><div class="progress-track"><span id="waveProgress"></span></div><div class="objective-row"><span>HOSTILES REMAINING</span><strong id="enemyCount">—</strong></div></div>
+        <div class="intel-card"><div class="card-title"><span>FIELD INTEL</span><span class="intel-icon">⌁</span></div><p id="intelText">Red marks on the radar show enemy positions. Alerted enemies keep following.</p><div class="intel-rule"></div><div class="objective-row"><span>CHASE RANGE</span><strong>40M</strong></div><div class="objective-row"><span>ATTACK RANGE</span><strong>25M</strong></div></div>
+        <div class="exit-card" id="exitCard"><span class="exit-icon">◉</span><div><div class="micro-label">EXTRACTION</div><strong id="exitText">Clear the area</strong></div><span class="exit-arrow">↗</span></div>
+        <div class="side-bottom"><span class="side-coord">N 41° 24' &nbsp; W 72° 18'</span><button id="fullscreenButton">⛶ &nbsp; FULLSCREEN</button></div>
+      </aside>
+    </section>
+    <footer><span>WILDLIGHT FIELD STATION</span><span>BUILD 0.1.0 <i>·</i> MADE FOR THE MOMENT</span></footer>
+  </main>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
